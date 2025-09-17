@@ -1,0 +1,14 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Redirige tout ce qui n’est pas déjà sous /public/ vers /public/
+  RewriteCond %{REQUEST_URI} !^/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+
+  # 2) Bloque l’accès direct aux dossiers sensibles (app/, config/, etc.)
+  <FilesMatch "^(app|\.env|composer\.json|composer\.lock)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
